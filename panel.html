@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Raw HTTP</title>
+    <link rel="stylesheet" href="panel.css">
+  </head>
+  <body>
+    <main class="app">
+      <section class="toolbar" aria-label="Request tools">
+        <div class="toolbar__group">
+          <label class="search">
+            <span class="sr-only">Filter requests</span>
+            <input id="filterInput" type="search" placeholder="Filter URL, method, host, header">
+          </label>
+          <select id="methodFilter" aria-label="Filter by method">
+            <option value="">All methods</option>
+          </select>
+          <select id="typeFilter" aria-label="Filter by request type">
+            <option value="">All types</option>
+            <option value="fetch-xhr">Fetch/XHR</option>
+            <option value="doc">Doc</option>
+            <option value="js">JS</option>
+          </select>
+          <button id="clearButton" type="button">Clear</button>
+        </div>
+        <div class="toolbar__group">
+          <label class="toggle">
+            <input id="autoSelectLatest" type="checkbox" checked>
+            <span>Auto-select latest</span>
+          </label>
+          <button id="copyButton" type="button" class="primary">Copy Raw</button>
+        </div>
+      </section>
+
+      <section class="content">
+        <aside class="request-list" aria-label="Captured requests">
+          <div class="request-list__header">
+            <span id="requestCount">0 requests</span>
+            <span id="captureState">Capturing</span>
+          </div>
+          <div id="requestList" class="request-list__items" role="listbox" aria-label="Requests"></div>
+        </aside>
+
+        <section class="details" aria-label="Raw HTTP request">
+          <div class="details__header">
+            <div>
+              <h1 id="selectedTitle">No request selected</h1>
+              <p id="selectedMeta">Open or reload a page while DevTools is open.</p>
+            </div>
+          </div>
+          <textarea id="rawOutput" spellcheck="false" readonly aria-label="Raw HTTP request"></textarea>
+        </section>
+      </section>
+
+      <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    </main>
+
+    <script src="panel.js"></script>
+  </body>
+</html>
