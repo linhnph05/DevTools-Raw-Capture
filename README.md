@@ -1,4 +1,4 @@
-# Raw HTTP Request Copier
+# DevTools-Raw-Capture
 
 A minimal Chrome DevTools extension that captures requests from the Network stream and converts the selected entry to a raw HTTP request.
 
